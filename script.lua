@@ -5,7 +5,7 @@
 local keySystem = {}
 
 -- Configuration - CHANGE THIS TO YOUR SERVER IP
-keySystem.apiURL = "http://176.100.36.119:50001/api/verify"
+keySystem.apiURL = "http://176.100.36.119:5001/api/verify"
 
 -- Generate unique HWID for the user
 function keySystem.getHWID()
