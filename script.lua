@@ -296,30 +296,6 @@
         ['Silencer'] = 'Silencer'
     }
 
-    pcall(function()
-        setthreadidentity(2)
-        local acbypass = {}
-        for _, v in getgc(true) do
-            if typeof(v) == 'table' then
-                local det, kill = rawget(v, 'Detected'), rawget(v, 'Kill')
-                if typeof(det) == 'function' and not acbypass.det then
-                    acbypass.det = det
-                    hookfunction(det, function() return true end)
-                end
-                if rawget(v, 'Variables') and rawget(v, 'Process') and typeof(kill) == 'function' and not acbypass.kill then
-                    acbypass.kill = kill
-                    hookfunction(kill, function() end)
-                end
-            end
-        end
-        local oldinfo = getrenv().debug.info
-        hookfunction(oldinfo, newcclosure(function(...)
-            local a = ...
-            if acbypass.det and a == acbypass.det then return coroutine.yield(coroutine.running()) end
-            return oldinfo(...)
-        end))
-        setthreadidentity(7)
-    end)
 
     -- Remove the old webhook or keep it - your choice
     --[[
